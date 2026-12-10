@@ -12,10 +12,10 @@ Get the latest version from [Releases](https://github.com/Ege-BULUT/bgrm-app/rel
 
 | | File | Needs |
 |---|---|---|
-| macOS | `bgrm-…-mac-arm64.pkg` | Apple Silicon (M1 or later), macOS 13.4 or later |
-| Windows | `bgrm-…-windows-x64-setup.exe` | 64-bit Windows 10 (1809) or later |
-| Windows, no install | `bgrm-…-windows-x64-portable.zip` | the same |
-| Android | `bgrm-…-android-arm64.apk` | 64-bit ARM phone, Android 8 or later, 6 GB of RAM or more |
+| macOS | `bgrm-mac-arm64.pkg` | Apple Silicon (M1 or later), macOS 13.4 or later |
+| Windows | `bgrm-windows-x64-setup.exe` | 64-bit Windows 10 (1809) or later |
+| Windows, no install | `bgrm-windows-x64-portable.zip` | the same |
+| Android | `bgrm-android-arm64.apk` | 64-bit ARM phone, Android 8 or later, 6 GB of RAM or more |
 
 The builds are not signed with a paid developer certificate yet, so your system asks before it opens them the first time:
 
