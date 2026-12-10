@@ -2,7 +2,7 @@
 
 Remove the background from a photo on your own computer or phone. Nothing is uploaded.
 
-This is the desktop and Android app of [bgrm](https://bgrm.vercel.app). The website loads its model into the browser; the app gets it once, when you install it, and then works offline.
+This is the desktop and Android app of [bgrm](https://bgrm.vercel.app). The website loads its model into the browser; the app downloads the models you pick the first time it opens, and then works offline.
 
 ![bgrm on macOS: a cut-out cat on a transparent background](docs/result.png)
 
@@ -23,20 +23,19 @@ The builds are not signed with a paid developer certificate yet, so your system 
 - **Windows:** SmartScreen says it "protected your PC". Click More info, then Run anyway.
 - **Android:** allow your browser or file manager to install unknown apps when it asks.
 
-## Two models on a computer, one on a phone
+## Two models, downloaded inside the app
+
+No model comes inside the app, so the download is small (about 26 MB on a Mac or a phone). The first time it opens, the app offers both models: download one or both, at the same time if you like, and watch each one's progress, speed and time left. Once one is ready you can start; switch between Fast and Accurate at the bottom of the window whenever you want. A model you haven't downloaded stays grey there, and pressing it offers the download.
 
 | | Fast | Accurate |
 |---|---|---|
-| Model | [BEN2](https://huggingface.co/onnx-community/BEN2-ONNX) | [BiRefNet](https://huggingface.co/onnx-community/BiRefNet-ONNX) |
-| Size | 219 MB, included | 490 MB, optional |
+| Computer | [BEN2](https://huggingface.co/onnx-community/BEN2-ONNX), 219 MB | [BiRefNet](https://huggingface.co/onnx-community/BiRefNet-ONNX), 490 MB |
+| Phone | [BiRefNet lite, 512 × 512](https://huggingface.co/studioludens/birefnet-lite-512), 98 MB | [BiRefNet, 512 × 512](https://huggingface.co/onnx-community/BiRefNet_512x512-ONNX), 473 MB |
 | Good for | most photos | hair, fur and fine edges |
-| Time for a 1 MP photo | about 4 s on an M1 GPU | about 3 times as long |
 
-Only Fast comes with the app, so the download stays small and you can start right away. The installers have an **Also download the Accurate model** box, off by default. If you leave it off, the app offers the Accurate model the first time it opens. The download runs in the background, shows its speed and time left, and you can hide it or cancel it. Skip it and the Accurate switch stays grey; press it whenever you want the model.
+The computer models run at 1024 × 1024 and need about 9 GB of memory without a GPU, more than a phone can give an app. The phone models run at 512 × 512 and need about 2.3 and 2.8 GB; their edges are a little softer.
 
-Both run at 1024 × 1024 and need about 9 GB of memory without a GPU, more than a phone can give an app. The Android app therefore ships one model, [BiRefNet trained at 512 × 512](https://huggingface.co/onnx-community/BiRefNet_512x512-ONNX) (473 MB), which needs about 2.5 GB. Its edges are a little softer.
-
-![The Accurate model offer](docs/accurate-model.png)
+![First launch: download a model to get started](docs/first-launch.png)
 
 ![Downloading the Accurate model](docs/downloading.png)
 
@@ -53,17 +52,17 @@ Both run at 1024 × 1024 and need about 9 GB of memory without a GPU, more than 
 
 ## Where the models go
 
-| | Fast | Accurate |
-|---|---|---|
-| macOS | inside `bgrm.app` | `/Library/Application Support/bgrm/models` (installer) or `~/Library/Application Support/bgrm/models` (app) |
-| Windows | `models\` next to `bgrm.exe` | the same folder (installer) or `%LOCALAPPDATA%\bgrm\models` (app) |
-| Android | inside the APK | not offered |
+| | |
+|---|---|
+| macOS | `~/Library/Application Support/bgrm/models` |
+| Windows | `%LOCALAPPDATA%\bgrm\models` |
+| Android | the app's private storage |
 
-Every download is checked against its SHA-256 before it is used.
+Every download is checked against its SHA-256 before it is used, and an interrupted one resumes where it stopped. Models that version 1.0 installed are still found, so an update doesn't download them again.
 
 ## Licences
 
-The app is MIT licensed. BEN2 and both BiRefNet models are MIT licensed. Gabarito, Figtree and DM Mono are under the SIL Open Font License. ONNX Runtime is MIT licensed.
+The app is MIT licensed. BEN2 and the BiRefNet models are MIT licensed. Gabarito, Figtree and DM Mono are under the SIL Open Font License. ONNX Runtime is MIT licensed.
 
 ---
 
@@ -71,6 +70,6 @@ The app is MIT licensed. BEN2 and both BiRefNet models are MIT licensed. Gabarit
 
 bgrm, fotoğrafın arka planını kendi bilgisayarınızda ya da telefonunuzda siler; hiçbir şey yüklenmez. Son sürümü [Releases](https://github.com/Ege-BULUT/bgrm-app/releases/latest) sayfasından indirebilirsiniz.
 
-Bilgisayarda uygulamayla yalnızca Hızlı model (BEN2, 219 MB) gelir. Kurulumdaki **Hassas modeli de indir** kutusu varsayılan olarak kapalıdır. Kutuyu işaretlemezseniz uygulama ilk açılışta Hassas modeli (BiRefNet, 490 MB) önerir. İndirme arka planda sürer, hızı ve kalan süreyi gösterir, gizlenebilir ya da iptal edilebilir. İki model de grafik işlemci olmadan yaklaşık 9 GB bellek ister; bu yüzden Android uygulamasında tek model vardır: 512 × 512'de eğitilmiş BiRefNet (yaklaşık 2.5 GB).
+Uygulamanın içinde model gelmez, bu yüzden indirmesi küçüktür (Mac'te ve telefonda yaklaşık 26 MB). İlk açılışta iki modeli de sunar: birini ya da ikisini, istersen aynı anda indir; her birinin ilerlemesini, hızını ve kalan süresini izle. Biri hazır olunca başlayabilirsin, Hızlı ile Hassas arasında pencerenin altından istediğin zaman geçiş yaparsın. Bilgisayarda Hızlı BEN2 (219 MB), Hassas BiRefNet (490 MB); telefonda belleğe göre seçilmiş BiRefNet lite 512 (98 MB) ve BiRefNet 512 (473 MB).
 
 Kurulum dosyaları henüz ücretli bir geliştirici sertifikasıyla imzalı değildir. macOS'ta Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç, Windows'ta Ek bilgi › Yine de çalıştır, Android'de bilinmeyen uygulamalara izin verin.
