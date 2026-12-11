@@ -43,6 +43,7 @@ The computer models run at 1024 × 1024 and need about 9 GB of memory without a 
 
 - Drop a photo on the window, paste one with ⌘V / Ctrl+V, or open one. JPG, PNG, WebP, GIF, BMP and TIFF.
 - Crop, rotate or mirror the photo before the cut, then press Remove the background (or Enter). The same buttons work on the result; there the crop frame starts around the subject, so trimming the empty space around it is one press. Nothing is resampled: whole pixels move.
+- Touch up the result with a brush that paints the photo back (+) or erases (−), and a smart lasso: draw a loop around a part, and with + the model looks at that part again and keeps what it finds inside it; with − everything inside the loop goes. The photo shows faintly under the cut-out while you work. Undo with ⌘Z / Ctrl+Z, apply with Enter.
 - Keeps the photo's full resolution and cleans the colour that the old background leaves on the edges.
 - Transparent, white, black or coloured background, and a sticker outline.
 - Copy the result (⌘C / Ctrl+C) or save it as a PNG (⌘S / Ctrl+S).
@@ -50,6 +51,8 @@ The computer models run at 1024 × 1024 and need about 9 GB of memory without a 
 - Uses the GPU where it can: WebGPU on macOS, DirectML on Windows. Android runs on the CPU.
 
 ![Before the cut: crop, rotate or mirror the photo](docs/edit.png)
+
+![Touching up the result with the brush](docs/touch.png)
 
 <img src="docs/android.png" alt="bgrm on Android" width="300">
 
@@ -73,6 +76,6 @@ The app is MIT licensed. BEN2 and the BiRefNet models are MIT licensed. Gabarito
 
 bgrm, fotoğrafın arka planını kendi bilgisayarınızda ya da telefonunuzda siler; hiçbir şey yüklenmez. Son sürümü [Releases](https://github.com/Ege-BULUT/bgrm-app/releases/latest) sayfasından indirebilirsiniz.
 
-Uygulamanın içinde model gelmez, bu yüzden indirmesi küçüktür (Mac'te ve telefonda yaklaşık 26 MB). İlk açılışta iki modeli de sunar: birini ya da ikisini, istersen aynı anda indir; her birinin ilerlemesini, hızını ve kalan süresini izle. Biri hazır olunca başlayabilirsin, Hızlı ile Hassas arasında pencerenin altından istediğin zaman geçiş yaparsın. Fotoğrafı kesmeden önce kırpabilir, döndürebilir ya da aynalayabilirsin; aynı düğmeler sonuçta da çalışır ve orada kırpma çerçevesi konunun etrafından başlar, çevredeki boşluğu tek dokunuşla kırparsın. Bilgisayarda Hızlı BEN2 (219 MB), Hassas BiRefNet (490 MB); telefonda belleğe göre seçilmiş BiRefNet lite 512 (98 MB) ve BiRefNet 512 (473 MB).
+Uygulamanın içinde model gelmez, bu yüzden indirmesi küçüktür (Mac'te ve telefonda yaklaşık 26 MB). İlk açılışta iki modeli de sunar: birini ya da ikisini, istersen aynı anda indir; her birinin ilerlemesini, hızını ve kalan süresini izle. Biri hazır olunca başlayabilirsin, Hızlı ile Hassas arasında pencerenin altından istediğin zaman geçiş yaparsın. Fotoğrafı kesmeden önce kırpabilir, döndürebilir ya da aynalayabilirsin; aynı düğmeler sonuçta da çalışır ve orada kırpma çerçevesi konunun etrafından başlar, çevredeki boşluğu tek dokunuşla kırparsın. Sonucu fırçayla rötuşlayabilirsin: + fotoğrafı geri boyar, − siler. Akıllı kementle bir parçanın çevresini çiz: + ile model o parçaya yeniden bakar ve içinde bulduğunu korur, − ile içindeki her şey silinir. Bilgisayarda Hızlı BEN2 (219 MB), Hassas BiRefNet (490 MB); telefonda belleğe göre seçilmiş BiRefNet lite 512 (98 MB) ve BiRefNet 512 (473 MB).
 
 Kurulum dosyaları henüz ücretli bir geliştirici sertifikasıyla imzalı değildir. macOS'ta Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç, Windows'ta Ek bilgi › Yine de çalıştır, Android'de bilinmeyen uygulamalara izin verin.
